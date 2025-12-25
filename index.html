@@ -1,0 +1,3146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almadrassa API Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>Almadrassa API</h1>
+            <p>v1.0 Documentation</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="البحث في API...">
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <button class="nav-section-title" onclick="toggleSection('overview-section')">
+                    <span>نظرة عامة</span>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
+                <ul class="nav-items" id="overview-section">
+                    <li><a href="#intro" onclick="showContent('intro')">مقدمة</a></li>
+                    <li><a href="#auth" onclick="showContent('auth')">المصادقة</a></li>
+                    <li><a href="#responses" onclick="showContent('responses')">أكواد الاستجابة</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <button class="nav-section-title active" onclick="toggleSection('student-section')">
+                    <span>Student API</span>
+                    <span class="badge">88+</span>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
+                <ul class="nav-items show" id="student-section">
+                    <li><a href="#student-profile" onclick="showContent('student-profile')">الملف الشخصي</a></li>
+                    <li><a href="#student-attendance" onclick="showContent('student-attendance')">الحضور والغياب</a></li>
+                    <li><a href="#student-grades" onclick="showContent('student-grades')">الدرجات</a></li>
+                    <li><a href="#student-homework" onclick="showContent('student-homework')">الواجبات</a></li>
+                    <li><a href="#student-quizzes" onclick="showContent('student-quizzes')">الاختبارات القصيرة</a></li>
+                    <li><a href="#student-exams" onclick="showContent('student-exams')">الامتحانات</a></li>
+                    <li><a href="#student-fees" onclick="showContent('student-fees')">الرسوم</a></li>
+                    <li><a href="#student-transport" onclick="showContent('student-transport')">النقل</a></li>
+                    <li><a href="#student-lms" onclick="showContent('student-lms')">نظام التعلم</a></li>
+                    <li><a href="#student-behavior" onclick="showContent('student-behavior')">السلوك</a></li>
+                    <li><a href="#student-notifications" onclick="showContent('student-notifications')">الإشعارات</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <button class="nav-section-title" onclick="toggleSection('parent-section')">
+                    <span>Parent API</span>
+                    <span class="badge">47+</span>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
+                <ul class="nav-items" id="parent-section">
+                    <li><a href="#parent-dashboard" onclick="showContent('parent-dashboard')">لوحة التحكم</a></li>
+                    <li><a href="#parent-children" onclick="showContent('parent-children')">إدارة الأبناء</a></li>
+                    <li><a href="#parent-fees" onclick="showContent('parent-fees')">الرسوم والمدفوعات</a></li>
+                    <li><a href="#parent-tracking" onclick="showContent('parent-tracking')">تتبع النقل</a></li>
+                    <li><a href="#parent-attendance" onclick="showContent('parent-attendance')">الحضور</a></li>
+                    <li><a href="#parent-grades" onclick="showContent('parent-grades')">الدرجات والتقارير</a></li>
+                    <li><a href="#parent-homework" onclick="showContent('parent-homework')">الواجبات</a></li>
+                    <li><a href="#parent-messages" onclick="showContent('parent-messages')">التواصل</a></li>
+                    <li><a href="#parent-appointments" onclick="showContent('parent-appointments')">المواعيد</a></li>
+                    <li><a href="#parent-notifications" onclick="showContent('parent-notifications')">الإشعارات</a></li>
+                    <li><a href="#parent-settings" onclick="showContent('parent-settings')">الإعدادات</a></li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction Section -->
+        <section id="intro" class="content-section active">
+            <div class="section-header">
+                <h1>مرحباً بك في توثيق Almadrassa API</h1>
+                <p class="section-subtitle">واجهة برمجة تطبيقات شاملة لنظام إدارة المدارس</p>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon student">
+                        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
+                </div>
+                    <h3>Student API</h3>
+                    <p>88+ نقطة نهاية للطلاب</p>
+                    <span class="info-card-badge">الملف الشخصي، الحضور، الدرجات، الواجبات</span>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon parent">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <h3>Parent API</h3>
+                    <p>47+ نقطة نهاية لأولياء الأمور</p>
+                    <span class="info-card-badge">لوحة التحكم، الأبناء، الرسوم، التتبع</span>
+                </div>
+            </div>
+
+            <div class="quick-start">
+                <h2>البدء السريع</h2>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>HTTP Request</span>
+                        <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                    </div>
+                    <pre><code>GET /api/v1/student/profile HTTP/1.1
+Host: api.almadrassa.com
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
+Content-Type: application/json</code></pre>
+                </div>
+            </div>
+
+            <div class="base-info">
+                <h2>المعلومات الأساسية</h2>
+                <table class="info-table">
+                    <tr>
+                        <td><strong>Base URL</strong></td>
+                        <td><code>/api/v1</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>المصادقة</strong></td>
+                        <td>Bearer Token (Laravel Sanctum)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>نوع المحتوى</strong></td>
+                        <td><code>application/json</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>الترميز</strong></td>
+                        <td>UTF-8</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Authentication Section -->
+        <section id="auth" class="content-section">
+            <div class="section-header">
+                <h1>المصادقة والأمان</h1>
+                <p class="section-subtitle">كيفية المصادقة على طلبات API</p>
+            </div>
+
+            <div class="auth-flow">
+                <h2>طريقة المصادقة</h2>
+                <p>جميع الطلبات تتطلب Bearer Token في الـ Header:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Headers</span>
+                        <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                    </div>
+                    <pre><code>Authorization: Bearer {your_access_token}
+X-School-ID: {school_id}
+Accept: application/json
+Content-Type: application/json</code></pre>
+                </div>
+            </div>
+
+            <div class="auth-diagram">
+                <h2>تدفق المصادقة</h2>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <div class="flow-number">1</div>
+                        <div class="flow-content">
+                            <h4>تسجيل الدخول</h4>
+                            <p>إرسال بيانات الاعتماد</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-number">2</div>
+                        <div class="flow-content">
+                            <h4>استلام Token</h4>
+                            <p>الحصول على access_token</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-number">3</div>
+                        <div class="flow-content">
+                            <h4>استخدام Token</h4>
+                            <p>إرفاقه مع كل طلب</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Response Codes Section -->
+        <section id="responses" class="content-section">
+            <div class="section-header">
+                <h1>أكواد الاستجابة</h1>
+                <p class="section-subtitle">جميع أكواد HTTP المستخدمة في API</p>
+            </div>
+
+            <div class="response-codes">
+                <div class="response-code success">
+                    <span class="code">200</span>
+                    <div class="code-info">
+                        <h4>Success</h4>
+                        <p>تمت العملية بنجاح</p>
+                    </div>
+                </div>
+                <div class="response-code success">
+                    <span class="code">201</span>
+                    <div class="code-info">
+                        <h4>Created</h4>
+                        <p>تم إنشاء المورد بنجاح</p>
+                    </div>
+                </div>
+                <div class="response-code warning">
+                    <span class="code">400</span>
+                    <div class="code-info">
+                        <h4>Bad Request</h4>
+                        <p>بيانات الطلب غير صالحة</p>
+                    </div>
+                </div>
+                <div class="response-code error">
+                    <span class="code">401</span>
+                    <div class="code-info">
+                        <h4>Unauthorized</h4>
+                        <p>Token غير صالح أو منتهي</p>
+                    </div>
+                </div>
+                <div class="response-code error">
+                    <span class="code">403</span>
+                    <div class="code-info">
+                        <h4>Forbidden</h4>
+                        <p>لا توجد صلاحية للوصول</p>
+                    </div>
+                </div>
+                <div class="response-code error">
+                    <span class="code">404</span>
+                    <div class="code-info">
+                        <h4>Not Found</h4>
+                        <p>المورد غير موجود</p>
+                    </div>
+                </div>
+                <div class="response-code warning">
+                    <span class="code">422</span>
+                    <div class="code-info">
+                        <h4>Validation Error</h4>
+                        <p>فشل في التحقق من البيانات</p>
+                    </div>
+                </div>
+                <div class="response-code error">
+                    <span class="code">500</span>
+                    <div class="code-info">
+                        <h4>Server Error</h4>
+                        <p>خطأ داخلي في الخادم</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Profile Section -->
+        <section id="student-profile" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الملف الشخصي للطالب</h1>
+                <p class="section-subtitle">إدارة البيانات الشخصية والأكاديمية للطالب</p>
+            </div>
+
+            <!-- API Endpoint Card -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/profile</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">جلب الملف الشخصي الكامل للطالب مع جميع البيانات الأكاديمية</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Headers المطلوبة</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>Header</th>
+                                    <th>القيمة</th>
+                                    <th>مطلوب</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>Authorization</code></td>
+                                    <td>Bearer {token}</td>
+                                    <td><span class="required">نعم</span></td>
+                                </tr>
+                                <tr>
+                                    <td><code>Accept</code></td>
+                                    <td>application/json</td>
+                                    <td><span class="required">نعم</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "id": 1,
+    "uuid": "550e8400-e29b-41d4-a716-446655440000",
+    "student_id": "STD-2024-001",
+    "name": "أحمد محمد علي",
+    "name_ar": "أحمد محمد علي",
+    "name_en": "Ahmed Mohamed Ali",
+    "email": "ahmed@student.almadrassa.com",
+    "phone": "+966501234567",
+    "photo": "https://storage.almadrassa.com/students/1.jpg",
+    "gender": "male",
+    "date_of_birth": "2010-05-15",
+    "age": 14,
+    "nationality": "سعودي",
+    "class": {
+      "id": 5,
+      "name": "الصف الثالث المتوسط - أ",
+      "grade": "المرحلة المتوسطة"
+    },
+    "academic_year": "2024-2025",
+    "enrollment_date": "2020-09-01",
+    "status": "active"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>حقول الاستجابة</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>الحقل</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>id</code></td>
+                                    <td>integer</td>
+                                    <td>المعرف الفريد للطالب</td>
+                                </tr>
+                                <tr>
+                                    <td><code>uuid</code></td>
+                                    <td>string</td>
+                                    <td>المعرف العالمي الفريد</td>
+                                </tr>
+                                <tr>
+                                    <td><code>student_id</code></td>
+                                    <td>string</td>
+                                    <td>الرقم الأكاديمي للطالب</td>
+                                </tr>
+                                <tr>
+                                    <td><code>name</code></td>
+                                    <td>string</td>
+                                    <td>الاسم الكامل</td>
+                                </tr>
+                                <tr>
+                                    <td><code>class</code></td>
+                                    <td>object</td>
+                                    <td>معلومات الفصل الدراسي</td>
+                                </tr>
+                                <tr>
+                                    <td><code>status</code></td>
+                                    <td>string</td>
+                                    <td>حالة الطالب: active, inactive, graduated</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update Profile Endpoint -->
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method put">PUT</span>
+                    <code class="endpoint-url">/api/v1/student/profile</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تحديث البيانات الشخصية للطالب (الحقول المسموح بتعديلها فقط)</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>الحقل</th>
+                                    <th>النوع</th>
+                                    <th>مطلوب</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>phone</code></td>
+                                    <td>string</td>
+                                    <td>لا</td>
+                                    <td>رقم الهاتف</td>
+                                </tr>
+                                <tr>
+                                    <td><code>email</code></td>
+                                    <td>string</td>
+                                    <td>لا</td>
+                                    <td>البريد الإلكتروني</td>
+                                </tr>
+                                <tr>
+                                    <td><code>photo</code></td>
+                                    <td>file</td>
+                                    <td>لا</td>
+                                    <td>الصورة الشخصية (max: 2MB)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "phone": "+966509876543",
+  "email": "ahmed.new@student.almadrassa.com"
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم تحديث الملف الشخصي بنجاح",
+  "data": {
+    "id": 1,
+    "phone": "+966509876543",
+    "email": "ahmed.new@student.almadrassa.com",
+    "updated_at": "2025-01-01T12:00:00Z"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Attendance Section -->
+        <section id="student-attendance" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الحضور والغياب</h1>
+                <p class="section-subtitle">متابعة سجل الحضور والغياب للطالب</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/attendance</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">جلب سجل الحضور والغياب للطالب مع إمكانية الفلترة حسب التاريخ</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>المعامل</th>
+                                    <th>النوع</th>
+                                    <th>مطلوب</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>from</code></td>
+                                    <td>date</td>
+                                    <td>لا</td>
+                                    <td>تاريخ البداية (YYYY-MM-DD)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>to</code></td>
+                                    <td>date</td>
+                                    <td>لا</td>
+                                    <td>تاريخ النهاية (YYYY-MM-DD)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>month</code></td>
+                                    <td>integer</td>
+                                    <td>لا</td>
+                                    <td>الشهر (1-12)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>status</code></td>
+                                    <td>string</td>
+                                    <td>لا</td>
+                                    <td>present, absent, late, excused</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "records": [
+      {
+        "date": "2025-01-01",
+        "day_name": "الأربعاء",
+        "status": "present",
+        "status_ar": "حاضر",
+        "check_in_time": "07:45",
+        "check_out_time": "14:00"
+      },
+      {
+        "date": "2024-12-31",
+        "day_name": "الثلاثاء",
+        "status": "late",
+        "status_ar": "متأخر",
+        "check_in_time": "08:20",
+        "late_minutes": 20
+      }
+    ],
+    "summary": {
+      "total_days": 22,
+      "present": 18,
+      "absent": 2,
+      "late": 2,
+      "attendance_rate": 90.9
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>حالات الحضور</h4>
+                        <div class="status-grid">
+                            <div class="status-item present">
+                                <span class="status-dot"></span>
+                                <span>present - حاضر</span>
+                            </div>
+                            <div class="status-item absent">
+                                <span class="status-dot"></span>
+                                <span>absent - غائب</span>
+                            </div>
+                            <div class="status-item late">
+                                <span class="status-dot"></span>
+                                <span>late - متأخر</span>
+                            </div>
+                            <div class="status-item excused">
+                                <span class="status-dot"></span>
+                                <span>excused - معذور</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/attendance/summary</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">ملخص إحصائي شامل للحضور</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "academic_year": "2024-2025",
+    "semester": "الفصل الأول",
+    "statistics": {
+      "total_school_days": 85,
+      "present_days": 78,
+      "absent_days": 4,
+      "late_days": 3,
+      "attendance_rate": 91.8,
+      "punctuality_rate": 96.3
+    },
+    "monthly_breakdown": [
+      {
+        "month": "سبتمبر 2024",
+        "present": 19,
+        "absent": 1,
+        "rate": 95.0
+      }
+    ]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Grades Section -->
+        <section id="student-grades" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الدرجات</h1>
+                <p class="section-subtitle">إدارة ومتابعة الدرجات الأكاديمية</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/grades</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">جلب جميع درجات الطالب مع تفاصيل كل تقييم</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>المعامل</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>subject_id</code></td>
+                                    <td>integer</td>
+                                    <td>فلترة حسب المادة</td>
+                                </tr>
+                                <tr>
+                                    <td><code>type</code></td>
+                                    <td>string</td>
+                                    <td>quiz, exam, assignment, participation</td>
+                                </tr>
+                                <tr>
+                                    <td><code>semester</code></td>
+                                    <td>string</td>
+                                    <td>first, second, final</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "grades": [
+      {
+        "id": 1,
+        "subject": {
+          "id": 5,
+          "name": "الرياضيات"
+        },
+        "assessment": {
+          "name": "اختبار الفصل الأول",
+          "type": "exam"
+        },
+        "score": 85,
+        "max_score": 100,
+        "percentage": 85.0,
+        "grade_letter": "B+",
+        "grade_ar": "جيد جداً",
+        "date": "2024-12-15",
+        "teacher_notes": "أداء ممتاز"
+      }
+    ],
+    "summary": {
+      "overall_average": 86.5,
+      "total_assessments": 25
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/grades/subjects/{subjectId}</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">درجات مادة محددة بالتفصيل</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Path Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>المعامل</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>subjectId</code></td>
+                                    <td>integer</td>
+                                    <td>معرف المادة</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/report-card</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">بطاقة التقرير الرسمية للفصل الدراسي</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "report_info": {
+      "academic_year": "2024-2025",
+      "semester": "الفصل الأول",
+      "status": "final"
+    },
+    "subjects": [
+      {
+        "name": "الرياضيات",
+        "total_score": 86.5,
+        "grade_letter": "B+",
+        "teacher_comment": "طالب مجتهد"
+      }
+    ],
+    "overall": {
+      "gpa": 3.65,
+      "average": 87.8,
+      "rank_in_class": 5
+    },
+    "download_url": "https://storage.../report.pdf"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Homework Section -->
+        <section id="student-homework" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الواجبات المنزلية</h1>
+                <p class="section-subtitle">إدارة وتسليم الواجبات</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/homework</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة جميع الواجبات مع حالة كل واجب</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>المعامل</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>status</code></td>
+                                    <td>string</td>
+                                    <td>pending, submitted, graded, overdue</td>
+                                </tr>
+                                <tr>
+                                    <td><code>subject_id</code></td>
+                                    <td>integer</td>
+                                    <td>فلترة حسب المادة</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "homework": [
+      {
+        "id": 125,
+        "subject": "الرياضيات",
+        "title": "تمارين الفصل الخامس",
+        "description": "حل التمارين من 1 إلى 15",
+        "due_date": "2025-01-05",
+        "status": "pending",
+        "is_overdue": false,
+        "days_remaining": 4,
+        "attachments": [
+          {
+            "name": "worksheet.pdf",
+            "url": "https://storage.../worksheet.pdf"
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "total": 15,
+      "pending": 3,
+      "submitted": 5,
+      "graded": 7
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/student/homework/{id}/submit</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تسليم واجب منزلي</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>الحقل</th>
+                                    <th>النوع</th>
+                                    <th>مطلوب</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>content</code></td>
+                                    <td>string</td>
+                                    <td>لا</td>
+                                    <td>محتوى نصي للإجابة</td>
+                                </tr>
+                                <tr>
+                                    <td><code>attachments</code></td>
+                                    <td>array</td>
+                                    <td>لا</td>
+                                    <td>ملفات مرفقة</td>
+                                </tr>
+                                <tr>
+                                    <td><code>notes</code></td>
+                                    <td>string</td>
+                                    <td>لا</td>
+                                    <td>ملاحظات إضافية</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">201 Created</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم تسليم الواجب بنجاح",
+  "data": {
+    "submission_id": 456,
+    "submitted_at": "2025-01-01T15:30:00Z",
+    "on_time": true,
+    "status": "submitted"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continue with more sections... -->
+        <!-- Student Quizzes -->
+        <section id="student-quizzes" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الاختبارات القصيرة</h1>
+                <p class="section-subtitle">الاختبارات القصيرة والتقييمات</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/quizzes</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة الاختبارات القصيرة القادمة والسابقة</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "upcoming": [
+      {
+        "id": 45,
+        "subject": "الرياضيات",
+        "title": "اختبار قصير - الكسور",
+        "date": "2025-01-03",
+        "time": "10:00",
+        "duration_minutes": 20,
+        "topics": ["الكسور العادية", "الكسور العشرية"]
+      }
+    ],
+    "past": [
+      {
+        "id": 40,
+        "subject": "العلوم",
+        "result": {
+          "score": 8,
+          "max_score": 10,
+          "percentage": 80
+        }
+      }
+    ]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Exams -->
+        <section id="student-exams" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الامتحانات</h1>
+                <p class="section-subtitle">جدول الامتحانات والنتائج</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/exams/schedule</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">جدول الامتحانات الرسمية</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "exam_period": {
+      "name": "امتحانات نهاية الفصل الأول",
+      "start_date": "2025-01-12",
+      "end_date": "2025-01-23"
+    },
+    "schedule": [
+      {
+        "date": "2025-01-12",
+        "subject": "اللغة العربية",
+        "time": "08:00 - 10:00",
+        "room": "قاعة 5"
+      }
+    ]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Fees -->
+        <section id="student-fees" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الرسوم الدراسية</h1>
+                <p class="section-subtitle">إدارة الرسوم والمدفوعات</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/fees</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة جميع الرسوم المستحقة</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "fees": [
+      {
+        "id": 1,
+        "fee_type": "الرسوم الدراسية",
+        "description": "الفصل الأول 2024-2025",
+        "original_amount": 15000.00,
+        "discount": 1500.00,
+        "final_amount": 13500.00,
+        "paid_amount": 10000.00,
+        "remaining": 3500.00,
+        "due_date": "2024-10-15",
+        "status": "partial",
+        "is_overdue": false
+      }
+    ],
+    "summary": {
+      "total_fees": 20000.00,
+      "total_paid": 15000.00,
+      "remaining": 5000.00
+    },
+    "currency": "SAR"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Transport -->
+        <section id="student-transport" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>النقل المدرسي</h1>
+                <p class="section-subtitle">تتبع الحافلة ومعلومات النقل</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/transport/live</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تتبع موقع الحافلة في الوقت الفعلي</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "tracking_available": true,
+    "live": true,
+    "bus": {
+      "plate_number": "أ ب ج 1234",
+      "model": "Toyota Coaster"
+    },
+    "driver": {
+      "name": "علي محمد",
+      "phone": "+966509876543"
+    },
+    "location": {
+      "latitude": 24.7136,
+      "longitude": 46.6753,
+      "speed": 35.5,
+      "updated_at": "2025-01-01T07:25:00Z"
+    },
+    "eta": {
+      "distance_km": 2.5,
+      "estimated_minutes": 8
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student LMS -->
+        <section id="student-lms" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>نظام التعلم الإلكتروني</h1>
+                <p class="section-subtitle">الدروس والمحتوى التعليمي</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/lms/courses</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة المقررات الدراسية المتاحة</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>subject_id</code></td><td>integer</td><td>تصفية حسب المادة</td></tr>
+                                <tr><td><code>status</code></td><td>string</td><td>active, completed, all</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "courses": [
+      {
+        "id": 1,
+        "title": "الرياضيات - الفصل الأول",
+        "subject": {"id": 1, "name": "الرياضيات"},
+        "teacher": {"id": 5, "name": "أ. محمد علي"},
+        "description": "مقرر الرياضيات للصف السادس",
+        "thumbnail": "/courses/1/thumbnail.jpg",
+        "lessons_count": 12,
+        "completed_lessons": 8,
+        "progress_percentage": 66.7,
+        "duration_hours": 24,
+        "status": "active",
+        "last_accessed": "2025-01-01T10:30:00Z"
+      },
+      {
+        "id": 2,
+        "title": "اللغة العربية - النحو والصرف",
+        "subject": {"id": 2, "name": "اللغة العربية"},
+        "teacher": {"id": 3, "name": "أ. سارة أحمد"},
+        "description": "قواعد النحو والصرف",
+        "thumbnail": "/courses/2/thumbnail.jpg",
+        "lessons_count": 15,
+        "completed_lessons": 15,
+        "progress_percentage": 100,
+        "duration_hours": 30,
+        "status": "completed",
+        "completed_at": "2024-12-20T14:00:00Z"
+      }
+    ]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/lms/courses/{id}/lessons</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">دروس مقرر محدد</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Path Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>id</code></td><td>integer</td><td>معرف المقرر</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "course": {
+      "id": 1,
+      "title": "الرياضيات - الفصل الأول"
+    },
+    "lessons": [
+      {
+        "id": 1,
+        "title": "مقدمة في الجبر",
+        "order": 1,
+        "duration_minutes": 45,
+        "type": "video",
+        "video_url": "/lessons/1/video.mp4",
+        "description": "مقدمة أساسية في مفاهيم الجبر",
+        "is_completed": true,
+        "completed_at": "2024-12-15T10:00:00Z",
+        "attachments": [
+          {"name": "ملخص الدرس.pdf", "url": "/lessons/1/summary.pdf"}
+        ]
+      },
+      {
+        "id": 2,
+        "title": "المعادلات الخطية",
+        "order": 2,
+        "duration_minutes": 60,
+        "type": "video",
+        "video_url": "/lessons/2/video.mp4",
+        "description": "حل المعادلات الخطية",
+        "is_completed": true,
+        "completed_at": "2024-12-18T11:30:00Z",
+        "attachments": []
+      },
+      {
+        "id": 3,
+        "title": "تمارين تطبيقية",
+        "order": 3,
+        "duration_minutes": 30,
+        "type": "quiz",
+        "quiz_id": 15,
+        "description": "اختبار قصير على المعادلات",
+        "is_completed": false,
+        "is_locked": false
+      }
+    ],
+    "progress": {
+      "completed": 2,
+      "total": 3,
+      "percentage": 66.7
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Behavior -->
+        <section id="student-behavior" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>السلوك والنقاط</h1>
+                <p class="section-subtitle">سجل السلوك ونقاط المكافآت</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/behavior</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">سجل الملاحظات السلوكية</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "records": [
+      {
+        "id": 1,
+        "type": "positive",
+        "category": "cooperation",
+        "description": "تعاون ممتاز في العمل الجماعي",
+        "points": 5,
+        "teacher": "أ. سارة أحمد",
+        "date": "2024-12-29"
+      }
+    ],
+    "summary": {
+      "total_points": 85,
+      "positive_count": 15,
+      "negative_count": 2
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Notifications -->
+        <section id="student-notifications" class="content-section">
+            <div class="section-header">
+                <span class="api-badge student">Student API</span>
+                <h1>الإشعارات</h1>
+                <p class="section-subtitle">إدارة الإشعارات والتنبيهات</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/student/notifications</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة جميع الإشعارات</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>is_read</code></td><td>boolean</td><td>تصفية حسب حالة القراءة</td></tr>
+                                <tr><td><code>type</code></td><td>string</td><td>grade, homework, attendance, announcement, message</td></tr>
+                                <tr><td><code>per_page</code></td><td>integer</td><td>عدد النتائج في الصفحة (default: 20)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "notifications": [
+      {
+        "id": 1,
+        "type": "grade",
+        "title": "درجة جديدة",
+        "body": "تم إضافة درجة اختبار الرياضيات - 95/100",
+        "is_read": false,
+        "data": {
+          "subject": "الرياضيات",
+          "grade": 95,
+          "max_grade": 100
+        },
+        "action_url": "/grades/math/15",
+        "created_at": "2025-01-01T09:00:00Z"
+      },
+      {
+        "id": 2,
+        "type": "homework",
+        "title": "واجب جديد",
+        "body": "تم إضافة واجب جديد في مادة اللغة العربية",
+        "is_read": true,
+        "data": {
+          "subject": "اللغة العربية",
+          "due_date": "2025-01-05"
+        },
+        "action_url": "/homework/25",
+        "created_at": "2024-12-30T14:00:00Z"
+      },
+      {
+        "id": 3,
+        "type": "announcement",
+        "title": "إعلان من الإدارة",
+        "body": "غداً إجازة رسمية بمناسبة رأس السنة",
+        "is_read": false,
+        "data": null,
+        "action_url": null,
+        "created_at": "2024-12-30T10:00:00Z"
+      }
+    ],
+    "unread_count": 5
+  },
+  "meta": {
+    "current_page": 1,
+    "per_page": 20,
+    "total": 45
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/student/notifications/{id}/read</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تعليم إشعار كمقروء</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Path Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>id</code></td><td>integer</td><td>معرف الإشعار</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم تعليم الإشعار كمقروء",
+  "data": {
+    "id": 1,
+    "is_read": true,
+    "read_at": "2025-01-01T10:30:00Z"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent API Sections -->
+        <!-- Parent Dashboard -->
+        <section id="parent-dashboard" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>لوحة التحكم</h1>
+                <p class="section-subtitle">نظرة شاملة على جميع الأبناء</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/dashboard</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">ملخص شامل لجميع الأبناء مع التنبيهات العاجلة</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "children_count": 2,
+    "pending_homework": 5,
+    "average_grade": 87.5,
+    "attendance_rate": 94.2,
+    "pending_fees": 5000.00,
+    "unread_notifications": 3,
+    "children_summary": [
+      {
+        "id": 1,
+        "name": "أحمد محمد",
+        "class_name": "الصف الأول أ",
+        "pending_homework": 3,
+        "today_attendance": "present"
+      }
+    ],
+    "urgent_alerts": [
+      {
+        "type": "overdue_fee",
+        "message": "رسوم متأخرة بقيمة 2000 ريال"
+      }
+    ]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Children -->
+        <section id="parent-children" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>إدارة الأبناء</h1>
+                <p class="section-subtitle">معلومات وأحداث الأبناء</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/children</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة جميع الأبناء المرتبطين</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "children": [
+      {
+        "id": 1,
+        "name": "أحمد محمد",
+        "student_number": "STU-2024-0001",
+        "photo_url": "/photos/students/1.jpg",
+        "gender": "male",
+        "date_of_birth": "2012-05-15",
+        "age": 12,
+        "class": {
+          "id": 5,
+          "name": "الصف السادس - أ",
+          "grade": "المرحلة الابتدائية"
+        },
+        "status": "active",
+        "quick_stats": {
+          "attendance_rate": 95.5,
+          "average_grade": 87.3,
+          "pending_homework": 2,
+          "behavior_points": 85
+        }
+      },
+      {
+        "id": 2,
+        "name": "سارة محمد",
+        "student_number": "STU-2024-0002",
+        "photo_url": "/photos/students/2.jpg",
+        "gender": "female",
+        "date_of_birth": "2015-08-20",
+        "age": 9,
+        "class": {
+          "id": 3,
+          "name": "الصف الثالث - ب",
+          "grade": "المرحلة الابتدائية"
+        },
+        "status": "active",
+        "quick_stats": {
+          "attendance_rate": 98.2,
+          "average_grade": 92.5,
+          "pending_homework": 0,
+          "behavior_points": 95
+        }
+      }
+    ]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/children/{childId}/timeline</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">الجدول الزمني لجميع أحداث الابن</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr>
+                                    <th>المعامل</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>period</code></td>
+                                    <td>string</td>
+                                    <td>today, week, month</td>
+                                </tr>
+                                <tr>
+                                    <td><code>type</code></td>
+                                    <td>string</td>
+                                    <td>attendance, grade, homework, behavior</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "student": {"id": 1, "name": "أحمد محمد"},
+    "events": [
+      {
+        "id": 1,
+        "type": "attendance",
+        "title": "تسجيل حضور",
+        "description": "حضر الطالب في الوقت المحدد",
+        "icon": "check-circle",
+        "color": "green",
+        "timestamp": "2025-01-01T07:55:00Z",
+        "data": {"status": "present", "time": "07:55"}
+      },
+      {
+        "id": 2,
+        "type": "grade",
+        "title": "درجة جديدة",
+        "description": "اختبار الرياضيات - 95/100",
+        "icon": "academic-cap",
+        "color": "blue",
+        "timestamp": "2025-01-01T10:30:00Z",
+        "data": {"subject": "الرياضيات", "grade": 95, "max": 100}
+      },
+      {
+        "id": 3,
+        "type": "homework",
+        "title": "واجب جديد",
+        "description": "واجب اللغة العربية - تسليم: 5 يناير",
+        "icon": "clipboard-list",
+        "color": "yellow",
+        "timestamp": "2025-01-01T11:00:00Z",
+        "data": {"subject": "اللغة العربية", "due_date": "2025-01-05"}
+      },
+      {
+        "id": 4,
+        "type": "behavior",
+        "title": "نقاط سلوك إيجابية",
+        "description": "تعاون ممتاز في الفصل +5 نقاط",
+        "icon": "star",
+        "color": "purple",
+        "timestamp": "2025-01-01T12:00:00Z",
+        "data": {"points": 5, "reason": "تعاون ممتاز"}
+      }
+    ],
+    "summary": {
+      "total_events": 4,
+      "by_type": {
+        "attendance": 1,
+        "grade": 1,
+        "homework": 1,
+        "behavior": 1
+      }
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Fees -->
+        <section id="parent-fees" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>الرسوم والمدفوعات</h1>
+                <p class="section-subtitle">إدارة الرسوم لجميع الأبناء</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/fees/summary</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">ملخص الرسوم الإجمالي لجميع الأبناء</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "total_fees": 50000.00,
+    "total_paid": 35000.00,
+    "total_remaining": 15000.00,
+    "total_discount": 3000.00,
+    "overdue": 5000.00,
+    "currency": "SAR",
+    "children_count": 2,
+    "payment_percentage": 70.0,
+    "status_summary": {
+      "paid_count": 5,
+      "pending_count": 3,
+      "overdue_count": 2
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/fees/children/{childId}</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">رسوم ابن محدد بالتفصيل</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Path Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>childId</code></td><td>integer</td><td>معرف الابن</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>status</code></td><td>string</td><td>pending, paid, overdue, partial</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "student": {
+      "id": 1,
+      "name": "أحمد محمد"
+    },
+    "fees": [
+      {
+        "id": 1,
+        "fee_type": "الرسوم الدراسية",
+        "original_amount": 15000.00,
+        "discount": 1500.00,
+        "final_amount": 13500.00,
+        "paid_amount": 10000.00,
+        "remaining": 3500.00,
+        "due_date": "2024-10-15",
+        "status": "partial",
+        "is_overdue": false
+      }
+    ],
+    "summary": {
+      "total_fees": 20000.00,
+      "total_paid": 15000.00,
+      "remaining": 5000.00
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/parent/fees/{feeId}/pay</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">بدء عملية دفع إلكتروني</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>الحقل</th><th>النوع</th><th>مطلوب</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>amount</code></td><td>decimal</td><td><span class="required">نعم</span></td><td>المبلغ المراد دفعه</td></tr>
+                                <tr><td><code>payment_method</code></td><td>string</td><td><span class="required">نعم</span></td><td>credit_card, mada, apple_pay</td></tr>
+                                <tr><td><code>return_url</code></td><td>string</td><td><span class="required">نعم</span></td><td>رابط العودة بعد الدفع</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "amount": 3500.00,
+  "payment_method": "credit_card",
+  "return_url": "https://app.almadrassa.com/payment/callback"
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "transaction_id": "TXN-2025-00123",
+    "payment_url": "https://checkout.paymob.com/session/123abc",
+    "expires_at": "2025-01-01T14:00:00Z",
+    "amount": 3500.00,
+    "currency": "SAR"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Tracking -->
+        <section id="parent-tracking" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>تتبع النقل</h1>
+                <p class="section-subtitle">تتبع الحافلة في الوقت الفعلي</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/tracking/{childId}/bus</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">موقع الحافلة GPS مباشر</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "tracking_available": true,
+    "live": true,
+    "trip_status": "in_progress",
+    "driver": {
+      "name": "علي محمد",
+      "phone": "+966509876543"
+    },
+    "location": {
+      "latitude": 24.7136,
+      "longitude": 46.6753,
+      "speed": 35.5
+    },
+    "eta": {
+      "to_student_stop": {
+        "distance_km": 1.2,
+        "estimated_minutes": 4,
+        "estimated_arrival": "07:29"
+      }
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Attendance -->
+        <section id="parent-attendance" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>الحضور</h1>
+                <p class="section-subtitle">متابعة حضور الأبناء</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/children/{childId}/attendance</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">سجل حضور ابن محدد</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>from</code></td><td>date</td><td>تاريخ البداية</td></tr>
+                                <tr><td><code>to</code></td><td>date</td><td>تاريخ النهاية</td></tr>
+                                <tr><td><code>status</code></td><td>string</td><td>present, absent, late, excused</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "student": {"id": 1, "name": "أحمد محمد"},
+    "records": [
+      {
+        "date": "2025-01-01",
+        "status": "present",
+        "status_ar": "حاضر",
+        "check_in_time": "07:55"
+      },
+      {
+        "date": "2024-12-31",
+        "status": "late",
+        "status_ar": "متأخر",
+        "check_in_time": "08:25",
+        "late_minutes": 25
+      }
+    ],
+    "summary": {
+      "total_days": 22,
+      "present": 18,
+      "absent": 2,
+      "late": 2,
+      "attendance_rate": 90.9
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/parent/children/{childId}/attendance/excuse</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تقديم عذر غياب</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>الحقل</th><th>النوع</th><th>مطلوب</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>date</code></td><td>date</td><td><span class="required">نعم</span></td><td>تاريخ الغياب</td></tr>
+                                <tr><td><code>type</code></td><td>string</td><td><span class="required">نعم</span></td><td>medical, family_emergency, travel, other</td></tr>
+                                <tr><td><code>reason</code></td><td>string</td><td><span class="required">نعم</span></td><td>سبب الغياب</td></tr>
+                                <tr><td><code>attachments</code></td><td>array</td><td>لا</td><td>ملفات مرفقة</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "date": "2024-12-29",
+  "type": "medical",
+  "reason": "الطالب مريض ولديه موعد طبي",
+  "attachments": ["medical_report.pdf"]
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">201 Created</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم تقديم العذر بنجاح وهو قيد المراجعة",
+  "data": {
+    "excuse_id": 456,
+    "status": "pending",
+    "submitted_at": "2025-01-01T10:00:00Z"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Grades -->
+        <section id="parent-grades" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>الدرجات والتقارير</h1>
+                <p class="section-subtitle">متابعة الأداء الأكاديمي</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/children/{childId}/grades</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">درجات ابن محدد</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>semester</code></td><td>integer</td><td>الفصل الدراسي (1 أو 2)</td></tr>
+                                <tr><td><code>subject_id</code></td><td>integer</td><td>معرف المادة (اختياري)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "student": {"id": 1, "name": "أحمد محمد"},
+    "grades": [
+      {
+        "subject": {"id": 1, "name": "الرياضيات"},
+        "assessments": [
+          {
+            "type": "quiz",
+            "title": "اختبار قصير - الفصل الأول",
+            "grade": 18,
+            "max_grade": 20,
+            "percentage": 90,
+            "date": "2024-12-15"
+          },
+          {
+            "type": "exam",
+            "title": "اختبار منتصف الفصل",
+            "grade": 42,
+            "max_grade": 50,
+            "percentage": 84,
+            "date": "2024-12-20"
+          }
+        ],
+        "total_average": 87.5
+      },
+      {
+        "subject": {"id": 2, "name": "اللغة العربية"},
+        "assessments": [
+          {
+            "type": "homework",
+            "title": "واجب الأسبوع الأول",
+            "grade": 9,
+            "max_grade": 10,
+            "percentage": 90,
+            "date": "2024-12-10"
+          }
+        ],
+        "total_average": 90.0
+      }
+    ],
+    "overall_average": 88.75
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/children/{childId}/report-card</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">بطاقة التقرير</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>semester</code></td><td>integer</td><td>الفصل الدراسي</td></tr>
+                                <tr><td><code>academic_year</code></td><td>string</td><td>السنة الدراسية (مثل: 2024-2025)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "student": {
+      "id": 1,
+      "name": "أحمد محمد",
+      "class": "الصف السادس - أ",
+      "student_number": "STU-2024-0001"
+    },
+    "academic_year": "2024-2025",
+    "semester": 1,
+    "subjects": [
+      {
+        "name": "الرياضيات",
+        "class_work": 28,
+        "exam": 42,
+        "total": 70,
+        "max": 100,
+        "grade": "B+",
+        "teacher_notes": "أداء جيد، يحتاج لمزيد من التركيز"
+      },
+      {
+        "name": "اللغة العربية",
+        "class_work": 35,
+        "exam": 48,
+        "total": 83,
+        "max": 100,
+        "grade": "A",
+        "teacher_notes": "ممتاز في القراءة والكتابة"
+      }
+    ],
+    "summary": {
+      "gpa": 3.5,
+      "rank": 5,
+      "total_students": 30,
+      "overall_grade": "B+"
+    },
+    "attendance": {
+      "total_days": 90,
+      "present": 85,
+      "absent": 3,
+      "late": 2,
+      "rate": 94.4
+    },
+    "principal_notes": "طالب مجتهد ونتمنى له المزيد من التفوق",
+    "download_url": "/reports/student/1/semester/1/pdf"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Homework -->
+        <section id="parent-homework" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>الواجبات</h1>
+                <p class="section-subtitle">متابعة واجبات الأبناء</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/children/{childId}/homework</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة واجبات ابن محدد</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>status</code></td><td>string</td><td>pending, submitted, graded, overdue</td></tr>
+                                <tr><td><code>subject_id</code></td><td>integer</td><td>معرف المادة</td></tr>
+                                <tr><td><code>from</code></td><td>date</td><td>تاريخ البداية</td></tr>
+                                <tr><td><code>to</code></td><td>date</td><td>تاريخ النهاية</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "student": {"id": 1, "name": "أحمد محمد"},
+    "homework": [
+      {
+        "id": 1,
+        "title": "حل تمارين الوحدة الثالثة",
+        "subject": {"id": 1, "name": "الرياضيات"},
+        "teacher": {"id": 5, "name": "أ. محمد علي"},
+        "description": "حل التمارين من 1 إلى 10 في صفحة 45",
+        "assigned_date": "2024-12-20",
+        "due_date": "2024-12-25",
+        "status": "pending",
+        "status_ar": "قيد الانتظار",
+        "attachments": [
+          {
+            "name": "worksheet.pdf",
+            "url": "/files/homework/1/worksheet.pdf"
+          }
+        ],
+        "submission": null
+      },
+      {
+        "id": 2,
+        "title": "كتابة موضوع تعبير",
+        "subject": {"id": 2, "name": "اللغة العربية"},
+        "teacher": {"id": 3, "name": "أ. سارة أحمد"},
+        "description": "كتابة موضوع تعبير عن الوطن",
+        "assigned_date": "2024-12-18",
+        "due_date": "2024-12-22",
+        "status": "graded",
+        "status_ar": "تم التقييم",
+        "submission": {
+          "submitted_at": "2024-12-21T14:30:00Z",
+          "grade": 9,
+          "max_grade": 10,
+          "feedback": "موضوع ممتاز ومكتوب بشكل جيد"
+        }
+      }
+    ],
+    "summary": {
+      "total": 5,
+      "pending": 2,
+      "submitted": 1,
+      "graded": 2,
+      "overdue": 0
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Messages -->
+        <section id="parent-messages" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>التواصل</h1>
+                <p class="section-subtitle">الرسائل والتذاكر</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/messages</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة الرسائل</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>type</code></td><td>string</td><td>inbox, sent, all</td></tr>
+                                <tr><td><code>is_read</code></td><td>boolean</td><td>تصفية حسب حالة القراءة</td></tr>
+                                <tr><td><code>child_id</code></td><td>integer</td><td>رسائل متعلقة بابن محدد</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "messages": [
+      {
+        "id": 1,
+        "subject": "استفسار عن الواجب",
+        "body": "أود الاستفسار عن موعد تسليم الواجب",
+        "sender": {
+          "id": 5,
+          "name": "أ. محمد علي",
+          "type": "teacher"
+        },
+        "related_student": {"id": 1, "name": "أحمد محمد"},
+        "is_read": false,
+        "created_at": "2025-01-01T09:30:00Z"
+      },
+      {
+        "id": 2,
+        "subject": "تهنئة بالنجاح",
+        "body": "مبارك للطالب على تفوقه في الاختبارات",
+        "sender": {
+          "id": 1,
+          "name": "إدارة المدرسة",
+          "type": "admin"
+        },
+        "related_student": null,
+        "is_read": true,
+        "created_at": "2024-12-28T14:00:00Z"
+      }
+    ],
+    "unread_count": 3
+  },
+  "meta": {
+    "current_page": 1,
+    "per_page": 15,
+    "total": 25
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/parent/messages</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">إرسال رسالة جديدة</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>الحقل</th><th>النوع</th><th>مطلوب</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>recipient_type</code></td><td>string</td><td><span class="required">نعم</span></td><td>teacher, admin, support</td></tr>
+                                <tr><td><code>recipient_id</code></td><td>integer</td><td><span class="required">نعم</span></td><td>معرف المستلم</td></tr>
+                                <tr><td><code>child_id</code></td><td>integer</td><td>لا</td><td>الابن المتعلق بالرسالة</td></tr>
+                                <tr><td><code>subject</code></td><td>string</td><td><span class="required">نعم</span></td><td>عنوان الرسالة</td></tr>
+                                <tr><td><code>body</code></td><td>string</td><td><span class="required">نعم</span></td><td>محتوى الرسالة</td></tr>
+                                <tr><td><code>attachments</code></td><td>array</td><td>لا</td><td>ملفات مرفقة</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "recipient_type": "teacher",
+  "recipient_id": 5,
+  "child_id": 1,
+  "subject": "استفسار عن أداء الطالب",
+  "body": "أود معرفة مستوى ابني في مادة الرياضيات وهل يحتاج لدروس إضافية؟"
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">201 Created</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم إرسال الرسالة بنجاح",
+  "data": {
+    "id": 156,
+    "subject": "استفسار عن أداء الطالب",
+    "recipient": {"id": 5, "name": "أ. محمد علي"},
+    "created_at": "2025-01-01T10:00:00Z"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/parent/tickets</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">إنشاء تذكرة دعم</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>الحقل</th><th>النوع</th><th>مطلوب</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>category</code></td><td>string</td><td><span class="required">نعم</span></td><td>fees, transport, academic, technical, other</td></tr>
+                                <tr><td><code>priority</code></td><td>string</td><td>لا</td><td>low, normal, high, urgent</td></tr>
+                                <tr><td><code>subject</code></td><td>string</td><td><span class="required">نعم</span></td><td>عنوان التذكرة</td></tr>
+                                <tr><td><code>description</code></td><td>string</td><td><span class="required">نعم</span></td><td>وصف المشكلة</td></tr>
+                                <tr><td><code>child_id</code></td><td>integer</td><td>لا</td><td>الابن المتعلق بالتذكرة</td></tr>
+                                <tr><td><code>attachments</code></td><td>array</td><td>لا</td><td>ملفات مرفقة</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "category": "fees",
+  "priority": "normal",
+  "subject": "استفسار عن قسط الرسوم",
+  "description": "أريد الاستفسار عن إمكانية تقسيط الرسوم الدراسية على دفعات شهرية",
+  "child_id": 1
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">201 Created</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم إنشاء التذكرة بنجاح",
+  "data": {
+    "id": 789,
+    "ticket_number": "TKT-2025-00789",
+    "category": "fees",
+    "status": "open",
+    "priority": "normal",
+    "created_at": "2025-01-01T10:30:00Z",
+    "expected_response": "سيتم الرد خلال 24 ساعة"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Appointments -->
+        <section id="parent-appointments" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>المواعيد</h1>
+                <p class="section-subtitle">حجز مواعيد مع المعلمين</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/appointments/available</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">المواعيد المتاحة</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>teacher_id</code></td><td>integer</td><td>معرف المعلم</td></tr>
+                                <tr><td><code>child_id</code></td><td>integer</td><td>معرف الابن (للحصول على معلميه)</td></tr>
+                                <tr><td><code>date</code></td><td>date</td><td>تاريخ محدد</td></tr>
+                                <tr><td><code>from</code></td><td>date</td><td>من تاريخ</td></tr>
+                                <tr><td><code>to</code></td><td>date</td><td>إلى تاريخ</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "teachers": [
+      {
+        "id": 5,
+        "name": "أ. محمد علي",
+        "subject": "الرياضيات",
+        "photo_url": "/photos/teachers/5.jpg"
+      }
+    ],
+    "slots": [
+      {
+        "id": 101,
+        "teacher_id": 5,
+        "date": "2025-01-05",
+        "day_name": "الأحد",
+        "start_time": "10:00",
+        "end_time": "10:30",
+        "duration_minutes": 30,
+        "location": "غرفة المعلمين",
+        "is_online": false
+      },
+      {
+        "id": 102,
+        "teacher_id": 5,
+        "date": "2025-01-05",
+        "day_name": "الأحد",
+        "start_time": "10:30",
+        "end_time": "11:00",
+        "duration_minutes": 30,
+        "location": "اجتماع أونلاين",
+        "is_online": true,
+        "meeting_link": "https://meet.google.com/xxx"
+      }
+    ]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/parent/appointments</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">حجز موعد جديد</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>الحقل</th><th>النوع</th><th>مطلوب</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>slot_id</code></td><td>integer</td><td><span class="required">نعم</span></td><td>معرف الفترة الزمنية المتاحة</td></tr>
+                                <tr><td><code>child_id</code></td><td>integer</td><td><span class="required">نعم</span></td><td>معرف الابن</td></tr>
+                                <tr><td><code>reason</code></td><td>string</td><td><span class="required">نعم</span></td><td>سبب الاجتماع</td></tr>
+                                <tr><td><code>notes</code></td><td>string</td><td>لا</td><td>ملاحظات إضافية</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "slot_id": 101,
+  "child_id": 1,
+  "reason": "مناقشة مستوى الطالب في الرياضيات",
+  "notes": "أفضل الاجتماع حضورياً"
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">201 Created</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم حجز الموعد بنجاح",
+  "data": {
+    "appointment_id": 456,
+    "teacher": {"id": 5, "name": "أ. محمد علي"},
+    "student": {"id": 1, "name": "أحمد محمد"},
+    "date": "2025-01-05",
+    "time": "10:00 - 10:30",
+    "location": "غرفة المعلمين",
+    "status": "confirmed",
+    "confirmation_sent": true
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Notifications -->
+        <section id="parent-notifications" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>الإشعارات</h1>
+                <p class="section-subtitle">إدارة الإشعارات</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/notifications</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">قائمة الإشعارات</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Query Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>المعامل</th><th>النوع</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>is_read</code></td><td>boolean</td><td>تصفية حسب حالة القراءة</td></tr>
+                                <tr><td><code>type</code></td><td>string</td><td>attendance, grade, fee, message, announcement</td></tr>
+                                <tr><td><code>child_id</code></td><td>integer</td><td>إشعارات متعلقة بابن محدد</td></tr>
+                                <tr><td><code>per_page</code></td><td>integer</td><td>عدد النتائج في الصفحة</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "notifications": [
+      {
+        "id": 1,
+        "type": "attendance",
+        "title": "تنبيه غياب",
+        "body": "الطالب أحمد غائب اليوم",
+        "related_student": {"id": 1, "name": "أحمد محمد"},
+        "is_read": false,
+        "created_at": "2025-01-01T08:30:00Z",
+        "action_url": "/attendance/1"
+      },
+      {
+        "id": 2,
+        "type": "grade",
+        "title": "درجة جديدة",
+        "body": "تم إضافة درجة اختبار الرياضيات",
+        "related_student": {"id": 1, "name": "أحمد محمد"},
+        "is_read": true,
+        "created_at": "2024-12-28T14:00:00Z",
+        "action_url": "/grades/1"
+      },
+      {
+        "id": 3,
+        "type": "announcement",
+        "title": "إعلان هام",
+        "body": "غداً إجازة رسمية بمناسبة العيد الوطني",
+        "related_student": null,
+        "is_read": false,
+        "created_at": "2024-12-27T10:00:00Z",
+        "action_url": null
+      }
+    ],
+    "unread_count": 5
+  },
+  "meta": {
+    "current_page": 1,
+    "per_page": 20,
+    "total": 45
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <code class="endpoint-url">/api/v1/parent/notifications/read-all</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تعليم الكل كمقروء</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>الوصف</h4>
+                        <p>يقوم بتعليم جميع الإشعارات غير المقروءة كمقروءة. لا يتطلب أي معاملات.</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم تعليم جميع الإشعارات كمقروءة",
+  "data": {
+    "marked_count": 5,
+    "unread_count": 0
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parent Settings -->
+        <section id="parent-settings" class="content-section">
+            <div class="section-header">
+                <span class="api-badge parent">Parent API</span>
+                <h1>الإعدادات</h1>
+                <p class="section-subtitle">إعدادات الحساب والإشعارات</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <code class="endpoint-url">/api/v1/parent/settings/notifications</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">إعدادات الإشعارات</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>الوصف</h4>
+                        <p>استرجاع إعدادات الإشعارات الحالية للمستخدم. يمكن تخصيص أنواع الإشعارات وطرق التوصيل.</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "data": {
+    "push_notifications": {
+      "enabled": true,
+      "categories": {
+        "attendance": true,
+        "grades": true,
+        "fees": true,
+        "homework": true,
+        "messages": true,
+        "announcements": true,
+        "transport": true
+      }
+    },
+    "email_notifications": {
+      "enabled": true,
+      "categories": {
+        "daily_summary": false,
+        "weekly_report": true,
+        "important_alerts": true
+      }
+    },
+    "sms_notifications": {
+      "enabled": false,
+      "phone": "+966501234567"
+    },
+    "quiet_hours": {
+      "enabled": true,
+      "start": "22:00",
+      "end": "07:00"
+    },
+    "language": "ar"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method put">PUT</span>
+                    <code class="endpoint-url">/api/v1/parent/profile</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تحديث الملف الشخصي</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>الحقل</th><th>النوع</th><th>مطلوب</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>name</code></td><td>string</td><td>لا</td><td>الاسم الكامل</td></tr>
+                                <tr><td><code>email</code></td><td>string</td><td>لا</td><td>البريد الإلكتروني</td></tr>
+                                <tr><td><code>phone</code></td><td>string</td><td>لا</td><td>رقم الهاتف</td></tr>
+                                <tr><td><code>secondary_phone</code></td><td>string</td><td>لا</td><td>رقم هاتف بديل</td></tr>
+                                <tr><td><code>address</code></td><td>string</td><td>لا</td><td>العنوان</td></tr>
+                                <tr><td><code>avatar</code></td><td>file</td><td>لا</td><td>صورة الملف الشخصي</td></tr>
+                                <tr><td><code>language</code></td><td>string</td><td>لا</td><td>ar, en</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "name": "محمد أحمد الشمري",
+  "phone": "+966501234567",
+  "secondary_phone": "+966509876543",
+  "address": "الرياض، حي النخيل، شارع الملك فهد"
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم تحديث الملف الشخصي بنجاح",
+  "data": {
+    "id": 1,
+    "name": "محمد أحمد الشمري",
+    "email": "parent@example.com",
+    "phone": "+966501234567",
+    "secondary_phone": "+966509876543",
+    "address": "الرياض، حي النخيل، شارع الملك فهد",
+    "avatar_url": "/avatars/parents/1.jpg",
+    "updated_at": "2025-01-01T10:30:00Z"
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method put">PUT</span>
+                    <code class="endpoint-url">/api/v1/parent/password</code>
+                    <button class="expand-btn" onclick="toggleEndpoint(this)">
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                </div>
+                <p class="endpoint-desc">تغيير كلمة المرور</p>
+
+                <div class="endpoint-details">
+                    <div class="detail-section">
+                        <h4>Body Parameters</h4>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>الحقل</th><th>النوع</th><th>مطلوب</th><th>الوصف</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>current_password</code></td><td>string</td><td><span class="required">نعم</span></td><td>كلمة المرور الحالية</td></tr>
+                                <tr><td><code>new_password</code></td><td>string</td><td><span class="required">نعم</span></td><td>كلمة المرور الجديدة (8 أحرف على الأقل)</td></tr>
+                                <tr><td><code>new_password_confirmation</code></td><td>string</td><td><span class="required">نعم</span></td><td>تأكيد كلمة المرور الجديدة</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الطلب</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span>Request Body</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "current_password": "OldPassword123",
+  "new_password": "NewSecurePassword456",
+  "new_password_confirmation": "NewSecurePassword456"
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>مثال الاستجابة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge success">200 OK</span>
+                                <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": true,
+  "message": "تم تغيير كلمة المرور بنجاح"
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>أخطاء محتملة</h4>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="status-badge error">422 Validation Error</span>
+                            </div>
+                            <pre><code class="language-json">{
+  "success": false,
+  "message": "كلمة المرور الحالية غير صحيحة",
+  "errors": {
+    "current_password": ["كلمة المرور الحالية غير صحيحة"]
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
